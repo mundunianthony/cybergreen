@@ -86,6 +86,10 @@ svg {
   max-width: 100%;
   display: block;
 }
+/* Keep the intrinsic ratio from the width/height attributes when CSS changes only the width. */
+img {
+  height: auto;
+}
 a {
   color: var(--signal);
   text-decoration: none;

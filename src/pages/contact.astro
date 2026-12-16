@@ -2,6 +2,7 @@
 import Arrow from "../components/Arrow.astro";
 import PageHero from "../components/PageHero.astro";
 import ContactForm from "../components/forms/ContactForm.astro";
+import { whatsappUrl } from "../lib/compose";
 import { routes, site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import s from "../styles/pages/contact.module.css";
@@ -9,7 +10,7 @@ import s from "../styles/pages/contact.module.css";
 
 <BaseLayout
   title="Contact CyberGreen"
-  description="Contact CyberGreen for e-waste pickups, data destruction, training, consultancy and partnerships."
+  description="Contact CyberGreen for e-waste pickups, data destruction, training, engineering, ICT consultancy and partnerships."
   path={routes.contact}
 >
   <PageHero
@@ -23,36 +24,64 @@ import s from "../styles/pages/contact.module.css";
     ]}
   />
   <section>
-    <div class="wrap split">
-      <ContactForm />
-      <div class="stack g28 reveal">
-        <ul class={s.contactList}>
-          <li>
-            <span class={s.k}>Visit us</span>
-            <span class={s.v}>{site.address.venue}</span>
-            <span>{site.address.street}</span>
-            <a class="textlink" href={site.address.mapsUrl} target="_blank" rel="noopener">
-              Open in Google Maps <Arrow />
+    <div class:list={["wrap", s.layout]}>
+      <div class={s.col}>
+        <div class={s.head}>
+          <span class="label">Send a message</span>
+          <h2>How can we help?</h2>
+        </div>
+        <ContactForm />
+      </div>
+      <div class={s.col}>
+        <div class={s.head}>
+          <span class="label">Reach us directly</span>
+          <h2>Talk to the team</h2>
+        </div>
+        <aside class:list={[s.card, "reveal"]} aria-label="Contact details">
+          <ul class={s.contactList}>
+            <li>
+              <span class={s.k}>Visit us</span>
+              <span class={s.v}>{site.address.venue}</span>
+              <span>{site.address.street}</span>
+              <a class="textlink" href={site.address.mapsUrl} target="_blank" rel="noopener">
+                Open in Google Maps <Arrow />
+              </a>
+            </li>
+            <li>
+              <span class={s.k}>Call or WhatsApp</span>
+              <span class={s.v}>{site.phone.display}</span>
+            </li>
+            <li>
+              <span class={s.k}>Email</span>
+              <span class={s.v}>{site.email}</span>
+            </li>
+            <li>
+              <span class={s.k}>Post</span>
+              <span class={s.v}>{site.address.postal}</span>
+            </li>
+            <li>
+              <span class={s.k}>Hours</span>
+              <span class={s.v}>{site.hours}</span>
+              <span>Community drop-off days are announced on X {site.x.handle}</span>
+            </li>
+          </ul>
+          <div class={s.actions}>
+            <a class="btn btn-copper" href={`tel:${site.phone.tel}`}>
+              Call us
             </a>
-          </li>
-          <li>
-            <span class={s.k}>Call or WhatsApp</span>
-            <span class={s.v}>{site.phone.display}</span>
-          </li>
-          <li>
-            <span class={s.k}>Email</span>
-            <span class={s.v}>{site.email}</span>
-          </li>
-          <li>
-            <span class={s.k}>Post</span>
-            <span class={s.v}>{site.address.postal}</span>
-          </li>
-          <li>
-            <span class={s.k}>Hours</span>
-            <span class={s.v}>{site.hours}</span>
-            <span>Community drop-off days are announced on X {site.x.handle}</span>
-          </li>
-        </ul>
+            <a
+              class="btn btn-line"
+              href={whatsappUrl(site.phone.whatsapp, "Hello CyberGreen")}
+              target="_blank"
+              rel="noopener"
+            >
+              WhatsApp
+            </a>
+            <a class="btn btn-line" href={`mailto:${site.email}`}>
+              Email
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>

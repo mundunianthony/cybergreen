@@ -75,6 +75,7 @@ test.describe("pages, navigation and assets", () => {
       "/contact",
       "/services#e-waste",
       "/services#online-safety",
+      "/services#engineering",
       "/services#consultancy",
       "/services#research",
       "/services#child-protection",
@@ -234,11 +235,12 @@ test.describe("services page", () => {
     await expect(links).toHaveText([
       "E-waste management",
       "Online safety and cybersecurity",
-      "Engineering and ICT consultancy",
+      "Engineering",
+      "ICT consultancy",
       "Research and capacity building",
       "Child online protection",
     ]);
-    for (const id of ["consultancy", "research", "e-waste"]) {
+    for (const id of ["engineering", "consultancy", "research", "e-waste"]) {
       await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await expect(page.locator(`[data-subnav] a[href="#${id}"]`)).toHaveAttribute("aria-current", "true");
       await expect(page.locator('[data-subnav] a[aria-current="true"]')).toHaveCount(1);

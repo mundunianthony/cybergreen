@@ -3,8 +3,10 @@
  * original pages, where each icon was repeated inline.
  */
 export const icons = {
-  recycle:
-    '<path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L5.3 13"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.2 5.3 13l-.9 3"/><path d="m9.3 5.6 1.2-2a1.8 1.8 0 0 1 3 0l4 7"/><path d="m13.4 9.4 4.1 1.2.8-3"/>',
+  ewaste:
+    '<path d="M20 12a8 8 0 0 0-13.66-5.66"/><path d="M9.8 6.3H6.3V2.8"/><path d="M4 12a8 8 0 0 0 13.66 5.66"/><path d="M14.2 17.7h3.5v3.5"/><rect x="9.5" y="8" width="5" height="8" rx="1"/><path d="M11.5 13.8h1"/>',
+  tower:
+    '<circle cx="12" cy="7" r="1.6"/><path d="M12 8.6 8.5 21M12 8.6 15.5 21M9.6 17h4.8M10.6 13.2h2.8"/><path d="M8.8 3.8a4.5 4.5 0 0 0 0 6.4M15.2 3.8a4.5 4.5 0 0 1 0 6.4"/><path d="M6.3 1.3a8 8 0 0 0 0 11.4M17.7 1.3a8 8 0 0 1 0 11.4"/>',
   shield: '<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
   chip: '<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="9.5" y="9.5" width="5" height="5"/>',
   book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M9 8h7M9 11.5h5"/>',

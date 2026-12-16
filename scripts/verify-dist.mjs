@@ -4,12 +4,12 @@
  *
  * 1. Integrity (always): every internal link, in-page anchor, image, download, stylesheet, script
  *    and CSS url() in dist/ resolves to a real file or element.
- * 2. Parity (when the original static site is available): for each page, compares the built HTML
- *    with the original .html file: <html lang>, title, description, Open Graph tags, visible text,
- *    links (with target/rel/download), images (src, alt, size, loading), element ids and aria-labels.
+ * 2. Parity (opt-in, migration only): for each page, compares the built HTML with the original
+ *    .html file: <html lang>, title, description, Open Graph tags, visible text, links, images,
+ *    element ids and aria-labels. The site has since diverged on purpose, so this is off by default.
  *
  * Usage: node scripts/verify-dist.mjs [--original <dir>]
- * Default original location: ../cybergreen-original (override with --original or ORIGINAL_DIR).
+ * Parity runs only when --original or ORIGINAL_DIR is given.
  * Exits non-zero on any failure.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -20,9 +20,8 @@ import { parse } from "node-html-parser";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const argIndex = process.argv.indexOf("--original");
-const originalDir = resolve(
-  argIndex > -1 ? process.argv[argIndex + 1] : (process.env.ORIGINAL_DIR ?? join(root, "..", "cybergreen-original")),
-);
+const originalArg = argIndex > -1 ? process.argv[argIndex + 1] : process.env.ORIGINAL_DIR;
+const originalDir = originalArg ? resolve(originalArg) : null;
 const ORIGIN = "https://www.cybergreen.co.ug";
 
 const pages = [
@@ -110,8 +109,10 @@ console.log(`  ${internalRefs.length} element references and ${cssFiles.length} 
 // ---------------------------------------------------------------------------------------------
 // 2. Parity with the original static site
 // ---------------------------------------------------------------------------------------------
-if (!existsSync(join(originalDir, "index.html"))) {
-  console.log(`\nParity checks skipped: original site not found at ${originalDir}`);
+if (!originalDir) {
+  console.log("\nParity checks skipped (pass --original <dir> to compare with the original site)");
+} else if (!existsSync(join(originalDir, "index.html"))) {
+  fail(`original site not found at ${originalDir}`);
 } else {
   console.log(`\nParity checks against ${originalDir}`);
 

@@ -50,14 +50,14 @@ test.describe("forms without Formspree @no-formspree", () => {
 
   test("contact form prepares the original message", async ({ page }) => {
     await page.goto("/contact");
-    await page.getByText("Consultancy", { exact: true }).click();
+    await page.locator("#contact-form").getByText("ICT consultancy", { exact: true }).click();
     await page.locator("#c-name").fill("Okello Peter");
     await page.locator("#c-email").fill("peter@example.org");
     await page.locator("#c-msg").fill("We need an ICT lab plan.");
     await page.getByRole("button", { name: "Prepare message" }).click();
 
     const expected = originalCompose("Website enquiry", [
-      ["Reason", "Consultancy"],
+      ["Reason", "ICT consultancy"],
       ["Name", "Okello Peter"],
       ["Organisation", ""],
       ["Phone", ""],

@@ -111,12 +111,19 @@
 }
 
 /* service cards */
+/* Five cards: three across, then two wider ones, so no row is left with an empty cell. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1px;
   background: var(--surface-200);
   border: 1px solid var(--surface-200);
+}
+.cards > * {
+  grid-column: span 2;
+}
+.cards > :nth-child(n + 4) {
+  grid-column: span 3;
 }
 .card,
 .card:hover {
@@ -231,7 +238,7 @@
 }
 .elGroup h4 {
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
@@ -315,6 +322,13 @@
 @media (max-width: 1000px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .cards > *,
+  .cards > :nth-child(n + 4) {
+    grid-column: auto;
+  }
+  .cards > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 880px) {

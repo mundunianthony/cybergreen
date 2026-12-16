@@ -28,7 +28,9 @@ export const site = {
   legalName: "CyberGreen Engineering Solutions Co. Ltd",
   url: "https://www.cybergreen.co.ug",
   displayDomain: "www.cybergreen.co.ug",
-  description: "A Ugandan engineering company working on e-waste, online safety and child online protection.",
+  description:
+    "A Ugandan engineering and ICT consultancy company working in telecommunications, e-waste, online safety and child online protection.",
+  tagline: "Safer digital lives. Sustainable futures.",
   logoAlt: "CyberGreen: Safer Digital Lives. Sustainable Futures.",
   phone: {
     display: "+256 772 888 866",

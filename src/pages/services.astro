@@ -6,17 +6,20 @@ import { services } from "../data/services";
 import { routes } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import s from "../styles/pages/services.module.css";
+
+const total = String(services.length).padStart(2, "0");
+const photoPath = (name: string, width: 640 | 1200) => `/assets/photos/${name}-${width}.webp`;
 ---
 
 <BaseLayout
   title="CyberGreen services"
-  description="E-waste management, online safety training, engineering and ICT consultancy, and research."
+  description="E-waste management, online safety, engineering, ICT consultancy, research and child online protection."
   path={routes.services}
 >
   <PageHero
     crumb="Services"
     title="What CyberGreen does"
-    lead="Five service areas, delivered by one multidisciplinary team. The engineers who wipe your retired hardware can also train the people who use its replacement."
+    lead="Six distinct service areas, delivered by one multidisciplinary team. We help people and organisations build a more sustainable and secure future."
     images={[
       { name: "laptops", alt: "Retired laptops and a destruction certificate" },
       { name: "school", alt: "Online safety lesson on a chalkboard" },
@@ -34,38 +37,51 @@ import s from "../styles/pages/services.module.css";
       </ul>
     </div>
   </nav>
-  <section>
-    <div class="wrap">
-      {services.map((svc, i) => (
-        <>
-          {i > 0 && <div class={s.divider} />}
-          <div class={s.service} id={svc.id} data-service>
-            <div class="stack g16 reveal">
-              <div class={s.kicker}>
-                <Icon name={svc.icon} class={s.ic} />
-              </div>
-              <h2>{svc.heading}</h2>
-              <p class="lead">{svc.lead}</p>
-              <p>{svc.body}</p>
-              <a class="btn btn-green self-start" href={svc.cta.href}>
-                {svc.cta.label} <Arrow />
-              </a>
-            </div>
-            <div class="stack g28 reveal">
-              {svc.lists.map((list) => (
-                <div class="stack g8">
-                  <h4>{list.heading}</h4>
-                  <ul class="plain cols2">
-                    {list.items.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+  {services.map((svc, i) => (
+    <section class:list={[s.band, i % 2 === 1 && "white"]} id={svc.id} data-service>
+      <div class:list={["wrap", s.service, i % 2 === 1 && s.flip]}>
+        <figure class:list={[s.media, "reveal"]}>
+          <div class={s.frame}>
+            <img
+              src={photoPath(svc.photo.name, 1200)}
+              srcset={`${photoPath(svc.photo.name, 640)} 640w, ${photoPath(svc.photo.name, 1200)} 1200w`}
+              sizes="(max-width: 880px) calc(100vw - 32px), 500px"
+              width="1200"
+              height="800"
+              alt={svc.photo.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              style={svc.photo.position ? `object-position: ${svc.photo.position}` : undefined}
+            />
+            <span class={s.badge}>
+              <Icon name={svc.icon} class={s.ic} />
+            </span>
           </div>
-        </>
-      ))}
-    </div>
-  </section>
+        </figure>
+        <div class:list={[s.content, "reveal"]}>
+          <span class="label">
+            Service {String(i + 1).padStart(2, "0")} / {total}
+          </span>
+          <h2>{svc.heading}</h2>
+          <p class="lead">{svc.lead}</p>
+          <p>{svc.body}</p>
+          <div class={s.lists}>
+            {svc.lists.map((list) => (
+              <div>
+                <h3 class="label">{list.heading}</h3>
+                <ul class:list={["plain", list.items.length > 5 && "cols2"]}>
+                  {list.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <a class="btn btn-green self-start" href={svc.cta.href}>
+            {svc.cta.label} <Arrow />
+          </a>
+        </div>
+      </div>
+    </section>
+  ))}
 </BaseLayout>

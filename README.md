@@ -22,17 +22,17 @@ npm run dev             # http://localhost:4321
 
 ## Scripts
 
-| Command            | What it does                                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev`      | Development server with hot reload                                                                                 |
-| `npm run build`    | Static build into `dist/`                                                                                          |
-| `npm run preview`  | Serve the built `dist/` locally                                                                                    |
-| `npm run check`    | Type-check `.astro` and `.ts` files (`astro check`)                                                                |
-| `npm run format`   | Format everything with Prettier (`format:check` to verify only)                                                    |
-| `npm test`         | Unit tests (Vitest): estimator, message builder, counters, Formspree client                                        |
-| `npm run verify`   | After a build: checks every link, anchor and asset in `dist/`, and content parity with the original site           |
-| `npm run test:e2e` | Browser tests (Playwright, uses the installed Microsoft Edge), including a pixel comparison with the original site |
-| `npm run validate` | `format:check` + `check` + `test` + `build` + `verify`                                                             |
+| Command            | What it does                                                                                                                |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`      | Development server with hot reload                                                                                          |
+| `npm run build`    | Static build into `dist/`                                                                                                   |
+| `npm run preview`  | Serve the built `dist/` locally                                                                                             |
+| `npm run check`    | Type-check `.astro` and `.ts` files (`astro check`)                                                                         |
+| `npm run format`   | Format everything with Prettier (`format:check` to verify only)                                                             |
+| `npm test`         | Unit tests (Vitest): estimator, message builder, counters, Formspree client                                                 |
+| `npm run verify`   | After a build: checks every link, anchor and asset in `dist/` (add `-- --original <dir>` to compare with the original site) |
+| `npm run test:e2e` | Browser tests (Playwright, uses the installed Microsoft Edge)                                                               |
+| `npm run validate` | `format:check` + `check` + `test` + `build` + `verify`                                                                      |
 
 Browser tests use Microsoft Edge by default. Set `PW_CHANNEL=chrome` to use Chrome, or run
 `npx playwright install chromium` and set `PW_CHANNEL=bundled` (for example on CI).
@@ -143,8 +143,11 @@ scripts/             verify-dist.mjs (link and content checks), e2e.mjs (browser
   an entry to `src/data/posters.ts`.
 - **Hero illustrations:** `public/assets/hero/*.png` (960 × 720, transparent background). To use photos, save
   cut-outs or edge-faded images under the same file names so they sit naturally on the green header.
-- **Logos:** `public/assets/img/logo-dark.png` is for green or dark backgrounds, and `logo-light.png` for white
-  (currently unused).
+- **Service photos:** each service in `src/data/services.ts` has a `photo`. Save it as
+  `public/assets/photos/<name>-1200.webp` and `<name>-640.webp`, cropped to 3:2, and keep the photographer credit.
+- **Logos:** all are generated from `logo.jpg` in the project root. `logo-on-dark.webp` (header and footer, no
+  tagline, white lettering) and `logo.png` (full colour with tagline, for light backgrounds and search engines).
+  Favicons and app icons are `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` and `icon-192/512.png`.
 - **Estimator weights:** `src/data/estimator.ts`.
 - **FAQ:** `src/data/faq.ts`.
 
